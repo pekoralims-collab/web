@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>korone.lol — Official Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; scroll-behavior: smooth; }
+
+  :root {
+    --brown:  #5c3d1e;
+    --tan:    #c8954a;
+    --cream:  #fff8f0;
+    --orange: #f4a035;
+    --red:    #e84343;
+    --pink:   #ffb3c6;
+    --white:  #ffffff;
+    --dark:   #2a1a0e;
+    --shadow: 0 8px 32px rgba(92,61,30,0.18);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: var(--brown);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 64px;
+    box-shadow: 0 4px 18px rgba(92,61,30,0.3);
+    border-bottom: 3px solid var(--orange);
+  }
+  .nav-logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem; color: var(--orange); letter-spacing: 2px;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.3); text-decoration: none;
+  }
+  .nav-logo span { color: var(--pink); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--cream); text-decoration: none; font-weight: 700; font-size: 1rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--orange); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #3a1f06 0%, #7a4a1e 40%, #c8954a 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding-top: 64px; padding-bottom: 2rem;
+  }
+  .hero-paws {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(circle, rgba(255,180,100,0.07) 30%, transparent 70%);
+  }
+  .paw-float {
+    position: absolute; font-size: 3.5rem; opacity: 0.13;
+    animation: floatPaw 6s ease-in-out infinite;
+  }
+  .paw-float:nth-child(1) { top: 8%;    left: 7%;   animation-delay: 0s; }
+  .paw-float:nth-child(2) { top: 20%;   right: 10%; animation-delay: 1.2s; }
+  .paw-float:nth-child(3) { bottom: 18%; left: 15%; animation-delay: 2.4s; }
+  .paw-float:nth-child(4) { bottom: 10%; right: 8%; animation-delay: 0.8s; }
+  .paw-float:nth-child(5) { top: 50%;   left: 3%;   animation-delay: 1.8s; }
+  @keyframes floatPaw {
+    0%,100% { transform: translateY(0) rotate(-10deg); }
+    50%      { transform: translateY(-22px) rotate(10deg); }
+  }
+  .hero-badge {
+    position: relative; z-index: 1;
+    background: var(--orange); color: var(--dark);
+    font-family: 'Fredoka One', cursive; font-size: 0.95rem;
+    padding: 0.3rem 1.2rem; border-radius: 20px;
+    letter-spacing: 2px; text-transform: uppercase;
+    box-shadow: 0 2px 12px rgba(244,160,53,0.4);
+    margin-bottom: 1.2rem;
+  }
+  .korone-emoji-hero {
+    position: relative; z-index: 1;
+    width: 200px; height: 200px; border-radius: 50%;
+    border: 6px solid var(--orange);
+    box-shadow: 0 0 0 10px rgba(244,160,53,0.18), 0 12px 40px rgba(0,0,0,0.35);
+    background: linear-gradient(135deg, #d4a44c, #8b5e20);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem; margin: 0 0 1.5rem;
+  }
+  .hero-title {
+    position: relative; z-index: 1;
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(3rem, 9vw, 7rem);
+    color: var(--cream); text-align: center;
+    line-height: 1.05; letter-spacing: 2px;
+    text-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+  }
+  .hero-title span { color: var(--orange); }
+  .hero-sub {
+    position: relative; z-index: 1;
+    color: rgba(255,248,240,0.8); font-size: 1.2rem; font-weight: 600;
+    margin: 1rem 0 2.2rem; text-align: center; max-width: 520px; padding: 0 1rem;
+  }
+  .hero-btn {
+    position: relative; z-index: 1;
+    background: var(--orange); color: var(--dark);
+    font-family: 'Fredoka One', cursive; font-size: 1.5rem;
+    padding: 1rem 3rem; border: none; border-radius: 50px;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    box-shadow: 0 6px 24px rgba(244,160,53,0.5), 0 3px 0 #7a4a1e;
+    letter-spacing: 1px; transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .hero-btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 12px 32px rgba(244,160,53,0.55), 0 3px 0 #7a4a1e; }
+  .hero-btn:active { transform: translateY(1px); }
+  .hero-scroll-hint {
+    position: relative; z-index: 1;
+    margin-top: 2.5rem; color: rgba(255,248,240,0.45);
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 2px;
+    display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+  /* ── PRODUCTS ── */
+  #products { padding: 0 2rem 5rem; background: var(--cream); position: relative; }
+  .products-wave { width: 100%; height: 80px; background: linear-gradient(to bottom, #7a4a1e, var(--cream)); margin-bottom: 3rem; }
+  .section-title { font-family: 'Fredoka One', cursive; font-size: 2.8rem; color: var(--brown); text-align: center; margin-bottom: 0.4rem; letter-spacing: 1px; }
+  .section-title span { color: var(--orange); }
+  .section-sub { text-align: center; color: var(--tan); font-weight: 700; margin-bottom: 3rem; font-size: 1.05rem; }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+
+  .product-card {
+    background: var(--white); border-radius: 22px; overflow: hidden;
+    box-shadow: var(--shadow); border: 2.5px solid rgba(200,149,74,0.2);
+    transition: transform 0.22s, box-shadow 0.22s;
+    display: flex; flex-direction: column;
+  }
+  .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(92,61,30,0.22); }
+  .product-img-wrap {
+    width: 100%; aspect-ratio: 1/1;
+    background: linear-gradient(135deg, #f5deb3 0%, #ddb87a 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .product-img-placeholder { font-size: 5rem; opacity: 0.5; }
+  .product-stock-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--orange); color: var(--dark);
+    font-family: 'Fredoka One', cursive; font-size: 0.8rem;
+    padding: 3px 12px; border-radius: 20px; letter-spacing: 0.5px;
+  }
+  .product-stock-badge.out { background: var(--red); color: #fff; }
+  .product-info { padding: 1.3rem 1.4rem 1.5rem; flex: 1; display: flex; flex-direction: column; }
+  .product-name { font-family: 'Fredoka One', cursive; font-size: 1.3rem; color: var(--brown); margin-bottom: 0.3rem; }
+  .product-desc { color: #888; font-size: 0.9rem; font-weight: 600; margin-bottom: 1rem; flex: 1; }
+  .product-price { font-family: 'Fredoka One', cursive; font-size: 1.7rem; color: var(--orange); margin-bottom: 1rem; }
+  .buy-btn {
+    background: var(--brown); color: var(--cream);
+    border: none; border-radius: 14px; padding: 0.7rem 0;
+    font-family: 'Fredoka One', cursive; font-size: 1.1rem;
+    cursor: pointer; width: 100%; letter-spacing: 1px;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .buy-btn:hover { background: var(--orange); color: var(--dark); transform: scale(1.02); }
+  .buy-btn:disabled { background: #ccc; color: #888; cursor: not-allowed; transform: none; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 2000;
+    background: rgba(30,15,5,0.78); backdrop-filter: blur(5px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: var(--white); border-radius: 24px;
+    padding: 2.5rem 2.5rem 2rem;
+    max-width: 480px; width: 95%; position: relative;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+    border: 3px solid var(--orange);
+    animation: modalIn 0.28s cubic-bezier(.22,1,.36,1);
+    max-height: 90vh; overflow-y: auto;
+  }
+  @keyframes modalIn { from{transform:scale(0.85);opacity:0} to{transform:scale(1);opacity:1} }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1.2rem;
+    background: none; border: none; font-size: 1.6rem;
+    cursor: pointer; color: var(--tan); font-weight: 900;
+    transition: color 0.15s; line-height: 1;
+  }
+  .modal-close:hover { color: var(--red); }
+  .modal-title { font-family: 'Fredoka One', cursive; font-size: 1.8rem; color: var(--brown); margin-bottom: 0.3rem; }
+  .modal-product-name { color: var(--orange); font-weight: 800; font-size: 1.05rem; margin-bottom: 1.5rem; }
+
+  .payment-tabs { display: flex; gap: 0.6rem; margin-bottom: 1.5rem; }
+  .pay-tab {
+    flex: 1; padding: 0.65rem 0.5rem;
+    border: 2.5px solid var(--tan); border-radius: 12px;
+    background: none; font-family: 'Fredoka One', cursive;
+    font-size: 1rem; cursor: pointer; color: var(--tan); transition: all 0.18s;
+  }
+  .pay-tab.active { background: var(--brown); color: var(--orange); border-color: var(--brown); }
+  .pay-tab:hover:not(.active) { border-color: var(--orange); color: var(--orange); }
+
+  .payment-panel { display: none; }
+  .payment-panel.active { display: block; }
+
+  .crypto-select { display: flex; gap: 0.6rem; margin-bottom: 1rem; }
+  .crypto-btn {
+    flex: 1; padding: 0.6rem 0.4rem;
+    border: 2.5px solid var(--tan); border-radius: 10px;
+    background: none; cursor: pointer;
+    font-family: 'Fredoka One', cursive; font-size: 1rem; color: var(--brown); transition: all 0.15s;
+  }
+  .crypto-btn.active { background: var(--orange); color: var(--dark); border-color: var(--orange); }
+  .crypto-btn:hover:not(.active) { border-color: var(--brown); }
+
+  .crypto-address-box {
+    background: #fff8f0; border: 2px dashed var(--tan);
+    border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: 1rem;
+  }
+  .crypto-address-label { font-size: 0.75rem; font-weight: 900; color: var(--tan); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.4rem; }
+  .crypto-address { font-family: monospace; font-size: 0.82rem; color: var(--brown); word-break: break-all; cursor: pointer; transition: color 0.15s; line-height: 1.5; }
+  .crypto-address:hover { color: var(--orange); }
+  .copy-hint { font-size: 0.72rem; color: #bbb; margin-top: 0.3rem; }
+
+  .amount-row { display: flex; align-items: center; justify-content: space-between; background: #fff3e0; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; }
+  .amount-label { font-weight: 800; color: var(--brown); font-size: 0.95rem; }
+  .amount-value { font-family: 'Fredoka One', cursive; color: var(--orange); font-size: 1.15rem; }
+
+  .crypto-warning { font-size: 0.82rem; color: #888; font-weight: 700; margin-bottom: 1rem; line-height: 1.55; background: #fff8f0; border-radius: 10px; padding: 0.6rem 0.8rem; border-left: 3px solid var(--orange); }
+
+  .confirm-btn {
+    width: 100%; background: var(--orange); color: var(--dark);
+    font-family: 'Fredoka One', cursive; font-size: 1.2rem;
+    border: none; border-radius: 14px; padding: 0.9rem 0; cursor: pointer;
+    letter-spacing: 1px; box-shadow: 0 4px 16px rgba(244,160,53,0.35);
+    transition: background 0.2s, transform 0.1s;
+  }
+  .confirm-btn:hover { background: var(--brown); color: var(--cream); transform: scale(1.02); }
+
+  .stripe-info { text-align: center; padding: 1.5rem 0 0.5rem; color: var(--tan); font-weight: 700; }
+  .stripe-logo { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .stripe-btn { width: 100%; background: #635bff; color: #fff; font-family: 'Fredoka One', cursive; font-size: 1.2rem; border: none; border-radius: 14px; padding: 0.9rem 0; cursor: pointer; letter-spacing: 1px; margin-top: 1.2rem; transition: background 0.2s; }
+  .stripe-btn:hover { background: #4c45d6; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--brown); border-top: 3px solid var(--orange); padding: 2rem; text-align: center; color: var(--tan); font-weight: 700; font-size: 0.9rem; }
+  .foot-logo { font-family: 'Fredoka One', cursive; font-size: 1.6rem; color: var(--orange); display: block; margin-bottom: 0.5rem; letter-spacing: 2px; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    background: var(--brown); color: var(--orange);
+    font-family: 'Fredoka One', cursive; font-size: 1rem;
+    padding: 0.8rem 2rem; border-radius: 30px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.28); z-index: 9999;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    white-space: nowrap; border: 2px solid var(--orange); letter-spacing: 1px;
+  }
+  .toast.show { opacity: 1; }
+
+  @media(max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .modal { padding: 2rem 1.3rem 1.5rem; }
+    .hero-title { font-size: clamp(2.5rem, 12vw, 4rem); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="#"><span>🐾</span> korone.lol</a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#products">Shop</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-paws">
+    <div class="paw-float">🐾</div>
+    <div class="paw-float">🐾</div>
+    <div class="paw-float">🐾</div>
+    <div class="paw-float">🐾</div>
+    <div class="paw-float">🐾</div>
+  </div>
+  <div class="hero-badge">🐶 Official Korone Store</div>
+  <div class="korone-emoji-hero">🐕</div>
+  <h1 class="hero-title">korone<span>.lol</span></h1>
+  <p class="hero-sub">The official shop for Korone fans. Get your favorite merch, digital goods & more! YUBI YUBI! 🎮</p>
+  <a href="#products" class="hero-btn">🛒 Shop Now</a>
+  <div class="hero-scroll-hint">
+    <span>▼</span>
+    <span>SCROLL DOWN</span>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-wave"></div>
+  <h2 class="section-title">🐾 The <span>Shop</span></h2>
+  <p class="section-sub">All products made with love for Korone fans!</p>
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<footer>
+  <span class="foot-logo">🐾 korone.lol</span>
+  © 2025 korone.lol — All rights reserved. YUBI YUBI!
+</footer>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="purchase-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">🛒 Checkout</div>
+    <div class="modal-product-name" id="modal-product-name"></div>
+    <div class="payment-tabs">
+      <button class="pay-tab active" onclick="switchPayTab('crypto')">₿ Crypto</button>
+      <button class="pay-tab" onclick="switchPayTab('stripe')">💳 Stripe</button>
+    </div>
+    <!-- CRYPTO -->
+    <div class="payment-panel active" id="panel-crypto">
+      <div class="crypto-select">
+        <button class="crypto-btn active" data-coin="BTC" onclick="selectCrypto('BTC')">₿ BTC</button>
+        <button class="crypto-btn" data-coin="ETH" onclick="selectCrypto('ETH')">Ξ ETH</button>
+        <button class="crypto-btn" data-coin="LTC" onclick="selectCrypto('LTC')">Ł LTC</button>
+      </div>
+      <div class="crypto-address-box">
+        <div class="crypto-address-label" id="crypto-coin-label">BTC Address</div>
+        <div class="crypto-address" id="crypto-address-text" onclick="copyAddress()" title="Click to copy">bc1q8ctu4p3glg8tcppu96k05u0h20fmglgpc5qd68</div>
+        <div class="copy-hint">Click address to copy 📋</div>
+      </div>
+      <div class="amount-row">
+        <span class="amount-label">Amount to send:</span>
+        <span class="amount-value" id="crypto-amount-label">—</span>
+      </div>
+      <div class="crypto-warning">⚠️ Send the exact amount shown. After sending, press Confirm and you'll receive access via our Discord!</div>
+      <button class="confirm-btn" onclick="confirmCryptoPay()">✅ I Sent It — Confirm</button>
+    </div>
+    <!-- STRIPE -->
+    <div class="payment-panel" id="panel-stripe">
+      <div class="stripe-info">
+        <div class="stripe-logo">💳</div>
+        <p>Pay securely with your card via Stripe.</p>
+      </div>
+      <button class="stripe-btn" onclick="handleStripe()">Pay with Stripe</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// =====================================================
+// 🐾 PRODUCTS — Edit your products here!
+//
+// Format: { id, name, price, stock, desc, emoji, img }
+//
+//  id    — unique number for each product
+//  name  — product name shown on the card
+//  price — price in USD (e.g. 24.99)
+//  stock — units available (0 = Sold Out)
+//  desc  — short description on the card
+//  emoji — shown if no image is set
+//  img   — direct image URL, or '' to use emoji
+//
+// ADD:    copy any line, paste below, update values
+// REMOVE: delete the line (and the comma on the line above)
+// EDIT:   change any value and save the file
+// =====================================================
+let products = [
+  { id: 1, name: 'Korone Plush',   price: 24.99, stock: 15,  desc: 'Adorable Inugami Korone plush, super soft!',        emoji: '🐕', img: 'https://i.imgur.com/abc123.png' },
+  { id: 2, name: 'Yubi Yubi Pack', price: 4.99,  stock: 200, desc: 'High-quality Korone sticker pack for your laptop!', emoji: '🎮', img: '' },
+  // ↓ Add more products here
+  // { id: 3, name: 'My Product', price: 9.99, stock: 10, desc: 'Description', emoji: '🛍️', img: '' },
+];
+
+// ── CRYPTO CONFIG ─────────────────────────────────
+const CRYPTO_ADDRESSES = {
+  BTC: 'bc1q8ctu4p3glg8tcppu96k05u0h20fmglgpc5qd68',
+  ETH: '0x9dC6c25814f921AC93fbbbb84eAcda5453aBA712',
+  LTC: 'Le37y5n8ifSfyhaqKHHEwFnvJpL2MDdUGk',
+};
+const USD_RATES = { BTC: 0.0000145, ETH: 0.00035, LTC: 0.015 };
+
+// ── STATE ─────────────────────────────────────────
+let currentProduct = null;
+let selectedCrypto = 'BTC';
+
+// ── RENDER PRODUCTS ───────────────────────────────
+function renderProducts() {
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = '';
+  products.forEach(p => {
+    const inStock = p.stock > 0;
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.innerHTML = `
+      <div class="product-img-wrap">
+        ${p.img ? `<img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : ''}
+        <div class="product-img-placeholder" style="${p.img ? 'display:none' : ''}">${p.emoji || '🛍️'}</div>
+        <div class="product-stock-badge ${inStock ? '' : 'out'}">${inStock ? '✓ In Stock' : '✗ Sold Out'}</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-price">$${p.price.toFixed(2)}</div>
+        <button class="buy-btn" onclick="openPurchase(${p.id})" ${!inStock ? 'disabled' : ''}>${inStock ? '🛒 Buy Now' : 'Out of Stock'}</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+// ── MODAL ─────────────────────────────────────────
+function openPurchase(id) {
+  currentProduct = products.find(p => p.id === id);
+  document.getElementById('modal-product-name').textContent = `${currentProduct.name} — $${currentProduct.price.toFixed(2)}`;
+  switchPayTab('crypto');
+  setCrypto('BTC');
+  document.getElementById('purchase-modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('purchase-modal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+function switchPayTab(tab) {
+  document.querySelectorAll('.pay-tab').forEach((el, i) => {
+    el.classList.toggle('active', (tab === 'crypto' && i === 0) || (tab === 'stripe' && i === 1));
+  });
+  document.getElementById('panel-crypto').classList.toggle('active', tab === 'crypto');
+  document.getElementById('panel-stripe').classList.toggle('active', tab === 'stripe');
+}
+
+// ── CRYPTO ────────────────────────────────────────
+function setCrypto(coin) {
+  selectedCrypto = coin;
+  document.querySelectorAll('.crypto-btn').forEach(b => b.classList.toggle('active', b.dataset.coin === coin));
+  document.getElementById('crypto-coin-label').textContent = coin + ' Address';
+  document.getElementById('crypto-address-text').textContent = CRYPTO_ADDRESSES[coin];
+  const amt = (currentProduct.price * USD_RATES[coin]).toFixed(coin === 'BTC' ? 8 : 6);
+  document.getElementById('crypto-amount-label').textContent = `${amt} ${coin}`;
+}
+function selectCrypto(coin) { setCrypto(coin); }
+function copyAddress() {
+  const addr = document.getElementById('crypto-address-text').textContent.trim();
+  navigator.clipboard.writeText(addr).then(() => showToast('📋 Address copied!'));
+}
+function confirmCryptoPay() {
+  const p = products.find(x => x.id === currentProduct.id);
+  if (p && p.stock > 0) p.stock--;
+  renderProducts();
+  closeModal();
+  window.open('https://discord.gg/GBFErdUP', '_blank');
+  showToast('🐾 Confirmed! Joining Discord...');
+}
+
+// ── STRIPE ────────────────────────────────────────
+function handleStripe() { showToast('💳 Stripe coming soon!'); }
+
+// ── TOAST ─────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// close modal on backdrop click
+document.getElementById('purchase-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ── INIT ──────────────────────────────────────────
+renderProducts();
+</script>
+</body>
+</html>
